@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Do–Re–Mi Piano</title>
+
+<style>
+
+body{
+    text-align:center;
+    font-family:Arial;
+    background:#222;
+    color:white;
+}
+
+h1{
+    margin-top:20px;
+}
+
+.piano{
+    position:relative;
+    width:720px;
+    margin:40px auto;
+}
+
+.white{
+    width:80px;
+    height:260px;
+    background:white;
+    border:2px solid black;
+    display:inline-block;
+    line-height:250px;
+    font-weight:bold;
+    cursor:pointer;
+    user-select:none;
+}
+
+.white.active{
+    background:#ffd54f;
+}
+
+.black{
+    width:50px;
+    height:160px;
+    background:black;
+    color:white;
+    position:absolute;
+    top:0;
+    text-align:center;
+    line-height:150px;
+    cursor:pointer;
+}
+
+.black.active{
+    background:#ff5252;
+}
+
+/* black key positions */
+
+#csharp{left:60px;}
+#dsharp{left:140px;}
+#fsharp{left:300px;}
+#gsharp{left:380px;}
+#asharp{left:460px;}
+
+</style>
+</head>
+
+<body>
+
+<h1>🎹 Do–Re–Mi Piano</h1>
+<p>Click keys or use keyboard: A S D F G H J K</p>
+
+<div class="piano">
+
+<div class="white" id="do">Do</div>
+<div class="white" id="re">Re</div>
+<div class="white" id="mi">Mi</div>
+<div class="white" id="fa">Fa</div>
+<div class="white" id="so">So</div>
+<div class="white" id="la">La</div>
+<div class="white" id="ti">Si</div>
+<div class="white" id="do2">Do</div>
+
+<div class="black" id="csharp">Do♯</div>
+<div class="black" id="dsharp">Re♯</div>
+<div class="black" id="fsharp">Fa♯</div>
+<div class="black" id="gsharp">So♯</div>
+<div class="black" id="asharp">La♯</div>
+
+</div>
+
+<script>
+
+const sounds = {
+
+do:"https://cdn.jsdelivr.net/gh/gleitz/midi-js-soundfonts@master/FluidR3_GM/acoustic_grand_piano-mp3/C4.mp3",
+re:"https://cdn.jsdelivr.net/gh/gleitz/midi-js-soundfonts@master/FluidR3_GM/acoustic_grand_piano-mp3/D4.mp3",
+mi:"https://cdn.jsdelivr.net/gh/gleitz/midi-js-soundfonts@master/FluidR3_GM/acoustic_grand_piano-mp3/E4.mp3",
+fa:"https://cdn.jsdelivr.net/gh/gleitz/midi-js-soundfonts@master/FluidR3_GM/acoustic_grand_piano-mp3/F4.mp3",
+so:"https://cdn.jsdelivr.net/gh/gleitz/midi-js-soundfonts@master/FluidR3_GM/acoustic_grand_piano-mp3/G4.mp3",
+la:"https://cdn.jsdelivr.net/gh/gleitz/midi-js-soundfonts@master/FluidR3_GM/acoustic_grand_piano-mp3/A4.mp3",
+ti:"https://cdn.jsdelivr.net/gh/gleitz/midi-js-soundfonts@master/FluidR3_GM/acoustic_grand_piano-mp3/B4.mp3",
+do2:"https://cdn.jsdelivr.net/gh/gleitz/midi-js-soundfonts@master/FluidR3_GM/acoustic_grand_piano-mp3/C5.mp3",
+
+csharp:"https://cdn.jsdelivr.net/gh/gleitz/midi-js-soundfonts@master/FluidR3_GM/acoustic_grand_piano-mp3/Db4.mp3",
+dsharp:"https://cdn.jsdelivr.net/gh/gleitz/midi-js-soundfonts@master/FluidR3_GM/acoustic_grand_piano-mp3/Eb4.mp3",
+fsharp:"https://cdn.jsdelivr.net/gh/gleitz/midi-js-soundfonts@master/FluidR3_GM/acoustic_grand_piano-mp3/Gb4.mp3",
+gsharp:"https://cdn.jsdelivr.net/gh/gleitz/midi-js-soundfonts@master/FluidR3_GM/acoustic_grand_piano-mp3/Ab4.mp3",
+asharp:"https://cdn.jsdelivr.net/gh/gleitz/midi-js-soundfonts@master/FluidR3_GM/acoustic_grand_piano-mp3/Bb4.mp3"
+
+};
+
+function play(note){
+
+let audio = new Audio(sounds[note]);
+audio.play();
+
+let key = document.getElementById(note);
+key.classList.add("active");
+
+setTimeout(()=>{
+key.classList.remove("active");
+},200);
+
+}
+
+/* mouse click */
+
+document.querySelectorAll(".white, .black").forEach(key=>{
+key.onclick=()=>play(key.id);
+});
+
+/* keyboard */
+
+document.addEventListener("keydown",function(e){
+
+const map={
+a:"do",
+s:"re",
+d:"mi",
+f:"fa",
+g:"so",
+h:"la",
+j:"si",
+k:"do",
+
+w:"csharp",
+e:"dsharp",
+t:"fsharp",
+y:"gsharp",
+u:"asharp"
+};
+
+let note=map[e.key];
+
+if(note){
+play(note);
+}
+
+});
+
+</script>
+
+</body>
+</html>
